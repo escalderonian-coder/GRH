@@ -1,0 +1,4379 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNHS Portal | Gubat National High School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #ffffff;
+            --secondary: #4169e1;
+            --accent: #1c49ff;
+            --accent-light: #6495ED;
+            --text: #000000;
+            --text-dim: #333333;
+            --card-bg: rgb(248, 250, 255);
+            --glow: rgba(28, 73, 255, 0.2);
+            --header-footer: linear-gradient(135deg, #1a4d1a 0%, #0a2e5e 100%);
+            --header-hover: linear-gradient(135deg, #2E8B57 0%, #1c49ff 100%);
+            --dark-green: #2E8B57;
+            --gold: #FFD700;
+            --dark-gray: #2C2C2C;
+            --frame-gold: #D4AF37;
+            --frame-silver: #C0C0C0;
+            --frame-bronze: #CD7F32;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                linear-gradient(135deg, #e6f0ff 0%, #f0f5ff 25%, #ffffff 100%),
+                radial-gradient(circle at top right, #4169E1, transparent 30%),
+                radial-gradient(circle at bottom left, #6495ED, transparent 30%);
+            background-size: cover;
+            background-attachment: fixed;
+            transition: all 0.3s ease;
+        }
+        
+        /* Intro Overlay Animation */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a2e5e 0%, #1a4d1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        
+        .intro-content {
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .intro-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .intro-logo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            animation: pulse 2s infinite;
+        }
+        
+        .intro-logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Page Transition */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--secondary);
+            z-index: 2000;
+            transform: translateY(100%);
+            transition: transform 0.6s ease-in-out;
+        }
+        
+        .page-transition.active {
+            transform: translateY(0);
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 100px;
+            left: 30px;
+            z-index: 100;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(65, 105, 225, 0.3);
+            display: none;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(65, 105, 225, 0.4);
+        }
+        
+        .back-button.active {
+            display: flex;
+        }
+        
+        /* Header & Navigation */
+        .main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--header-footer);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 5px;
+        }
+        
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link:hover {
+            background: var(--header-hover);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-link.active {
+            background: var(--header-hover);
+            border: 2px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-input {
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            border-radius: 30px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            width: 200px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            width: 250px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+        }
+        
+        /* Hamburger Menu Button */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 40px;
+            height: 30px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        
+        .hamburger-line {
+            width: 100%;
+            height: 4px;
+            background-color: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform-origin: left center;
+        }
+        
+        .hamburger-menu.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(2px, -2px);
+        }
+        
+        .hamburger-menu.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-menu.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(2px, 2px);
+        }
+        
+        /* Sidebar Menu */
+        .sidebar-menu {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            transition: right 0.4s ease;
+            padding: 100px 30px 30px;
+            overflow-y: auto;
+        }
+        
+        .sidebar-menu.active {
+            right: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .menu-category {
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(65, 105, 225, 0.1);
+            padding-bottom: 20px;
+        }
+        
+        .menu-category:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .menu-category-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .menu-item {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background-color: rgba(248, 250, 255, 0.8);
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .menu-item:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateX(5px);
+            border-left: 3px solid var(--gold);
+        }
+        
+        .menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content - Limbus-style Sections */
+        .main-content {
+            margin-top: 80px;
+        }
+        
+        .content-section {
+            min-height: 100vh;
+            padding: 6rem 3rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* New Page Styles */
+        .page-section {
+            min-height: 100vh;
+            padding: 6rem 3rem 3rem 3rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: none;
+        }
+        
+        .page-section.active {
+            display: flex;
+        }
+        
+        /* Alternating section colors */
+        #home-section .section-overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+        }
+        
+        #announcements-section .section-overlay {
+            background: linear-gradient(135deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);
+        }
+        
+        #about-section .section-overlay {
+            background: linear-gradient(135deg, rgba(46, 139, 87, 0.9) 0%, rgba(26, 77, 26, 0.8) 50%, rgba(0, 0, 0, 0.7) 100%);
+        }
+        
+        /* UPDATED: Contact section background - orangy yellow to blue to black gradient */
+        #contact-section .section-overlay {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.8) 0%, rgba(65, 105, 225, 0.7) 50%, rgba(0, 0, 0, 0.6) 100%);
+        }
+        
+        #curriculum-section .section-overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+        }
+        
+        /* New Page Backgrounds */
+        #faculty-page {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        /* UPDATED: Map page background - blue, green, black gradient */
+        #map-page {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 50%, #000000 100%);
+        }
+        
+        #academic-page {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        #techpro-page {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        #calendar-page {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        #faq-page {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        /* Section background images */
+        #home-section {
+            background-image: url('https://i.imgur.com/9VbVbmO.jpeg');
+            background-size: cover;
+        }
+        
+        #announcements-section {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        #about-section {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        #contact-section {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        #curriculum-section {
+            background-image: url('');
+            background-size: cover;
+        }
+        
+        .strand-card {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(65, 105, 225, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .strand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        .section-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+        
+        /* Section title colors */
+        #home-section .section-title,
+        #curriculum-section .section-title {
+            color: white;
+        }
+        
+        #announcements-section .section-title {
+            color: var(--dark-gray);
+        }
+        
+        #about-section .section-title {
+            color: white;
+        }
+        
+        #contact-section .section-title {
+            color: white;
+        }
+        
+        .section-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 1500px;
+        }
+        
+        /* Home Section */
+        .gportal-title {    
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1rem;
+            letter-spacing: px;
+        }
+        
+        .gportal-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 1500px;
+        }
+        
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .mv-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--gold));
+        }
+        
+        .mv-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mv-card p {
+            color: var(--text);
+            line-height: 1.7;
+        }
+        
+        /* Action Buttons Grid */
+        .action-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .action-button {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border: none;
+            padding: 2rem;
+            border-radius: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(65, 105, 225, 0.3);
+            text-align: center;
+            height: 200px;
+            justify-content: center;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(65, 105, 225, 0.4);
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+        
+        .action-button i {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+        
+        .action-button span {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .action-button .description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* Announcements Section */
+        .announcements-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .announcements-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .announcement-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(65, 105, 225, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .announcement-image-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        
+        .announcement-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .announcement-text-wrapper {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .announcement-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .announcement-card:hover .announcement-image {
+            transform: scale(1.05);
+        }
+        
+        .announcement-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--secondary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+        
+        .announcement-card:hover::after {
+            transform: scaleY(1);
+        }
+        
+        .announcement-date {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .announcement-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .announcement-content {
+            color: var(--text-dim);
+            line-height: 1.6;
+            flex: 1;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            height: 400px;
+            background: linear-gradient(135deg, var(--dark-green), #3CB371);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgb(37, 31, 31);
+            display: block;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-item span:last-child {
+            color: rgb(0, 0, 0);
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(248, 250, 255, 0.8);
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+            background-color: white;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--gold), #FFC300);
+            color: var(--dark-gray);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #FFC300, var(--gold));
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), #FFC300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Curriculum Section */
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .subject-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-card:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subject-icon {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subject-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .subject-card .announcement-content {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* NEW: Enhanced Faculty Card Styles */
+        .faculty-card-enhanced {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid rgba(65, 105, 225, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .faculty-card-enhanced:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        .faculty-card-enhanced.gold-frame {
+            border: 4px solid var(--frame-gold);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+        
+        .faculty-card-enhanced.silver-frame {
+            border: 4px solid var(--frame-silver);
+            box-shadow: 0 10px 25px rgba(192, 192, 192, 0.2);
+        }
+        
+        .faculty-card-enhanced.bronze-frame {
+            border: 4px solid var(--frame-bronze);
+            box-shadow: 0 10px 25px rgba(205, 127, 50, 0.2);
+        }
+        
+        .faculty-card-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            z-index: 1;
+        }
+        
+        .faculty-frame {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            border-radius: 50%;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .faculty-frame.gold-frame {
+            background: linear-gradient(135deg, #D4AF37, #F4D03F);
+        }
+        
+        .faculty-frame.silver-frame {
+            background: linear-gradient(135deg, #C0C0C0, #E8E8E8);
+        }
+        
+        .faculty-frame.bronze-frame {
+            background: linear-gradient(135deg, #CD7F32, #E19C4D);
+        }
+        
+        .faculty-img-enhanced {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faculty-name-enhanced {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .faculty-position-enhanced {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .faculty-department {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 600;
+            background: rgba(65, 105, 225, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .faculty-contact {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+        
+        .faculty-contact p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        /* NEW: Strand modal styles */
+        .strand-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2001;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .strand-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .strand-modal-content {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .strand-modal.active .strand-modal-content {
+            transform: translateY(0);
+        }
+        
+        .strand-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .strand-modal-close:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        .strand-modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-right: 40px;
+        }
+        
+        .strand-modal-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* UPDATED: Building buttons grid - Now with 20 boxes */
+        .building-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .building-button {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 100px;
+            box-shadow: 0 5px 15px rgba(65, 105, 225, 0.2);
+        }
+        
+        .building-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(65, 105, 225, 0.3);
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+        
+        .building-button i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+        
+        .building-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2001;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .building-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .building-modal-content {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .building-modal.active .building-modal-content {
+            transform: translateY(0);
+        }
+        
+        .building-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .building-modal-close:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        .building-modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-right: 40px;
+        }
+        
+        .building-modal-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin: 1.5rem auto;
+            display: block;
+        }
+        
+        /* NEW: Academic track button grid */
+        .strand-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .strand-button {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border: none;
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            height: 220px;
+            box-shadow: 0 8px 20px rgba(65, 105, 225, 0.2);
+        }
+        
+        .strand-button:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(65, 105, 225, 0.3);
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+        
+        .strand-button i {
+            font-size: 3rem;
+            color: var(--gold);
+        }
+        
+        .strand-button span {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .strand-button .strand-fullname {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            text-align: center;
+        }
+        
+        .page-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--text-dim);
+        }
+        
+        /* Collapsible Section Styles */
+        .collapsible-section {
+            margin-bottom: 2rem;
+        }
+        
+        .collapsible-header {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+        
+        .collapsible-header:hover {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(65, 105, 225, 0.3);
+        }
+        
+        .collapsible-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .collapsible-header i {
+            transition: transform 0.3s ease;
+        }
+        
+        .collapsible-header.active i {
+            transform: rotate(180deg);
+        }
+        
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background-color: rgba(248, 250, 255, 0.9);
+            border-radius: 0 0 12px 12px;
+            margin-top: -0.5rem;
+        }
+        
+        .collapsible-content.active {
+            max-height: 2000px;
+            padding: 2rem;
+            border: 2px solid rgba(65, 105, 225, 0.1);
+            border-top: none;
+        }
+        
+        /* Faculty Grid */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .faculty-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid rgba(65, 105, 225, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        .faculty-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .faculty-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .faculty-position {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        /* Staff List Styles */
+        .staff-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .staff-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* UPDATED: Map Container with zoom functionality */
+        .map-container {
+            width: 100%;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            margin-top: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            cursor: grab;
+            user-select: none;
+        }
+        
+        .map-container:active {
+            cursor: grabbing;
+        }
+        
+        .map-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.1s ease;
+            transform-origin: center center;
+        }
+        
+        .zoom-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .zoom-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(65, 105, 225, 0.3);
+        }
+        
+        .zoom-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(65, 105, 225, 0.4);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, var(--gold), #FFC300);
+            color: var(--dark-gray);
+        }
+        
+        .reset-btn:hover {
+            background: linear-gradient(135deg, #FFC300, var(--gold));
+        }
+        
+        .zoom-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .map-instructions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            max-width: 200px;
+        }
+        
+        .map-instructions p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .map-instructions i {
+            color: var(--secondary);
+        }
+        
+        /* Map Card Styles */
+        [style*="background: #f5f5f5"] {
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        [style*="background: #f5f5f5"]:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary);
+        }
+        
+        .map-card :hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        /* Calendar Container */
+        .calendar-container {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #4169E1, #1c49ff);
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* FAQ Container */
+        .faq-container {
+            margin-top: 2rem;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid rgba(65, 105, 225, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--secondary);
+            transform: translateX(10px);
+        }
+        
+        .faq-question {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-answer {
+            color: var(--text-dim);
+            line-height: 1.6;
+            padding-left: 30px;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: var(--header-footer);
+            padding: 3rem;
+            text-align: center;
+            border-top: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: white;
+            color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+        
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(65, 105, 225, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .indicator-dot:hover, .indicator-dot.active {
+            background-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(65, 105, 225, 0.5);
+            transform: scale(1.3);
+        }
+        
+        .indicator-dot.active::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(65, 105, 225, 0.5);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar-menu {
+                width: 320px;
+            }
+            
+            .search-input {
+                width: 150px;
+            }
+            
+            .search-input:focus {
+                width: 180px;
+            }
+            
+            .building-buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .content-section, .page-section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .gportal-title {
+                font-size: 3rem;
+            }
+            
+            .section-title, .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .mission-vision-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar-menu {
+                width: 280px;
+                padding: 90px 20px 20px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .back-button {
+                top: 80px;
+                left: 15px;
+                padding: 10px 20px;
+            }
+            
+            .staff-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .building-buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .strand-buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-instructions {
+                display: none;
+            }
+            
+            .zoom-controls {
+                bottom: 10px;
+                right: 10px;
+                padding: 8px;
+            }
+            
+            .zoom-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .zoom-info {
+                bottom: 10px;
+                left: 10px;
+                font-size: 0.8rem;
+                padding: 6px 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .gportal-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title, .page-title {
+                font-size: 2rem;
+            }
+            
+            .search-input {
+                display: none;
+            }
+            
+            .search-icon {
+                display: none;
+            }
+            
+            .page-content {
+                padding: 2rem 1rem;
+            }
+            
+            .intro-logo h1 {
+                font-size: 3rem;
+            }
+            
+            .intro-logo img {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .strand-modal-content,
+            .building-modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+            
+            .building-buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Search Results */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .search-result-item:hover {
+            background-color: rgba(65, 105, 225, 0.1);
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .search-result-category {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+        
+        /* Placeholder Images */
+        .placeholder-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* NEW: Building Grid Container */
+        .building-grid-container {
+            margin-top: 3rem;
+        }
+        
+        .building-grid-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+    </style>
+    
+    <!-- EmailJS Initialization -->
+    <script type="text/javascript">
+        (function() {
+            emailjs.init('7sVombNeSEyAJbmij');
+        })();
+    </script>
+</head>
+<body>
+    <!-- Intro Overlay -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-content">
+            <div class="intro-logo">
+                <img src="https://i.imgur.com/CMHXBSW.png" alt="GNHS Logo">
+                <h1>G-PORTAL</h1>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+    
+    <!-- Back Button -->
+    <button class="back-button" id="backButton">
+        <i class="fas fa-arrow-left"></i> Back to Main
+    </button>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <div class="logo-icon"><img src="https://i.imgur.com/CMHXBSW.png" alt="GNHS Logo"></div>
+            <span>GUBAT NATIONAL HIGH SCHOOL</span>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="nav-links">
+                <a href="#home-section" class="nav-link active">Home</a>
+                <a href="#announcements-section" class="nav-link">Announcements</a>
+                <a href="#about-section" class="nav-link">About</a>
+                <a href="#contact-section" class="nav-link">Contact</a>
+                <a href="#curriculum-section" class="nav-link">Curriculum</a>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search...">
+                    <i class="fas fa-search search-icon"></i>
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                
+                <button class="hamburger-menu" id="hamburgerMenu">
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line"></div>
+                    <div class="hamburger-line"></div>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu" id="sidebarMenu">
+        <div class="menu-category">
+            <div class="menu-category-title">
+                <i class="fas fa-info-circle"></i> ABOUT US
+            </div>
+            <a href="#faculty-page" class="menu-item" data-page="faculty">
+                <i class="fas fa-chalkboard-teacher"></i> Faculty and Staff
+            </a>
+            <a href="#map-page" class="menu-item" data-page="map">
+                <i class="fas fa-map-marked-alt"></i> Campus Map
+            </a>
+        </div>
+        
+        <div class="menu-category">
+            <div class="menu-category-title">
+                <i class="fas fa-bullhorn"></i> ANNOUNCEMENT AND UPDATES
+            </div>
+            <a href="#announcements-section" class="menu-item">
+                <i class="fas fa-newspaper"></i> Announcement
+            </a>
+            <a href="#calendar-page" class="menu-item" data-page="calendar">
+                <i class="fas fa-calendar-alt"></i> Event Calendar
+            </a>
+            <a href="#faq-page" class="menu-item" data-page="faq">
+                <i class="fas fa-question-circle"></i> FAQ
+            </a>
+        </div>
+        
+        <div class="menu-category">
+            <div class="menu-category-title">
+                <i class="fas fa-address-book"></i> CONTACTS AND REQUESTS
+            </div>
+            <a href="#contact-section" class="menu-item">
+                <i class="fas fa-file-signature"></i> Request Forms
+            </a>
+        </div>
+        
+        <div class="menu-category">
+            <div class="menu-category-title">
+                <i class="fas fa-graduation-cap"></i> CURRICULUM OVERVIEW TAB
+            </div>
+            <a href="#academic-page" class="menu-item" data-page="academic">
+                <i class="fas fa-book-open"></i> Academic Track
+            </a>
+            <a href="#techpro-page" class="menu-item" data-page="techpro">
+                <i class="fas fa-laptop-code"></i> Tech Pro Track
+            </a>
+        </div>
+    </div>
+    
+    <!-- Strand Modal -->
+    <div class="strand-modal" id="strandModal">
+        <div class="strand-modal-content">
+            <button class="strand-modal-close" id="strandModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="strand-modal-icon" id="strandModalIcon"></div>
+            <h2 class="strand-modal-title" id="strandModalTitle"></h2>
+            <div id="strandModalContent"></div>
+        </div>
+    </div>
+    
+    <!-- Building Modal -->
+    <div class="building-modal" id="buildingModal">
+        <div class="building-modal-content">
+            <button class="building-modal-close" id="buildingModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="building-modal-title" id="buildingModalTitle"></h2>
+            <img id="buildingModalImage" class="building-modal-image" src="" alt="">
+            <div id="buildingModalContent"></div>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <a href="#home-section" class="indicator-dot active"></a>
+        <a href="#announcements-section" class="indicator-dot"></a>
+        <a href="#about-section" class="indicator-dot"></a>
+        <a href="#contact-section" class="indicator-dot"></a>
+        <a href="#curriculum-section" class="indicator-dot"></a>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home-section" class="content-section">
+            <div class="section-overlay"></div>
+            <div class="section-content">
+                <h1 class="gportal-title animate-in">G-PORTAL</h1>
+                <p class="gportal-subtitle animate-in" style="animation-delay: 0.2s;">The GNHS Student Online Portal (G-Portal) is a public, web-based platform that provides Senior High School students of Gubat National High School with easy and open access to essential school information. It allows students to view announcements, schedules, curriculum details, events, and other updates without needing usernames or passwords. The portal also explains academic and technical-professional tracks, helping students understand their programs and career paths. Overall, G-Portal serves as a centralized hub that enhances information sharing, accessibility, and transparency in support of student learning and engagement.</p>
+                <div class="mission-vision-grid">
+                    <div class="mv-card animate-in" style="animation-delay: 0.4s;">
+                        <h3><i class="fas fa-bullseye"></i> MISSION</h3>
+                        <p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where:</p>
+                        <br>
+                        <p>• Students learn in a child-friendly, gender-sensitive, safe and motivating environment. </p>
+                        <br>
+                        <p>• Teachers facilitate learning and constantly nurture every learner.</p>
+                       <br>
+                        <p>• Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen.</p>
+                        <br>
+                        <p>• Family, community and other stakeholders are actively engaged and share responsibility for developing lifelong learners.</p>
+                    </div>
+                    
+                    <div class="mv-card animate-in" style="animation-delay: 0.6s;">
+                        <h3><i class="fas fa-eye"></i> VISION</h3>
+                        <p>We dream of Filipinos who passionately love their country and whose competencies and values enable them to realize their full potential and contribute meaningfully to building the nation.</p>
+                        <br>
+                        <p>We are a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Announcements Section -->
+        <section id="announcements-section" class="content-section">
+            <div class="section-overlay"></div>
+            <div class="section-content">
+                <h2 class="section-title animate-in">ANNOUNCEMENTS & UPDATES</h2>
+                <p class="section-subtitle animate-in" style="animation-delay: 0.2s;">Stay updated with the latest news, events, and important dates from GNHS.</p>
+                
+                <div class="action-buttons-grid">
+                    <button class="action-button animate-in" style="animation-delay: 0.4s;" data-page="announcements">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Latest Announcements</span>
+                        <div class="description">View all recent updates and news</div>
+                    </button>
+                    
+                    <button class="action-button animate-in" style="animation-delay: 0.5s;" data-page="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Event Calendar</span>
+                        <div class="description">Check upcoming events and schedules</div>
+                    </button>
+                    
+                    <button class="action-button animate-in" style="animation-delay: 0.6s;" data-page="faq">
+                        <i class="fas fa-question-circle"></i>
+                        <span>FAQs</span>
+                        <div class="description">Frequently asked questions</div>
+                    </button>
+                </div>
+                
+                <div class="announcements-container" id="announcementsContainer">
+                    <!-- Dynamic announcements will be inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about-section" class="content-section">
+            <div class="section-overlay"></div>
+            <div class="section-content">
+                <h2 class="section-title animate-in">ABOUT GNHS</h2>
+                <p class="section-subtitle animate-in" style="animation-delay: 0.2s;">Gubat National High School was founded as Gubat Junior High School in 1945, through the efforts of Angel Rocha Balaguer with the support of local and provincial officials such as Governor Salvador Escudero, Pacifico, and Amedeo. The school grew with the help of Mayor Cayetano Garcia and Leonor Villaroya. The school formally opened as Gubat Junior High School on October 8, 1945, with Emiliano Vida as principal. <br><br> In 1945, during its early years, the school faced numerous challenges. Many students had no access to local secondary education and had to travel to Sorsogon Provincial High School. Limited classrooms, minimal facilities, and scarce resources required strong community involvement, with parents, teachers, and local leaders contributing to the construction of classrooms and provision of school supplies. Students paid a small matriculation fee to support the school's operations, and everyone worked together to ensure that education remained accessible. In 1947, it became Gubat High School when it moved to a new place. Later it became Gubat Municipal High School, and in November 1979, Socorro de Castro proposed changing its name to Gubat National Comprehensive High School, but this change was not implemented. The school officially became Gubat National High School in 1982 under the administration of President Ferdinand Marcos, with the assistance of Pedro S. Tan. <br><br>Over the years, the school expanded its facilities, including additional classrooms, a library, science laboratories, and specialized rooms for various programs. It also benefited from community donations, municipal and provincial support, and collaboration among educators and local leaders. This strong foundation allowed Gubat National High School to grow steadily and serve the educational needs of the region. <br><br>Today, Gubat National High School continues to serve as a key educational institution for junior high school and senior high school students in Gubat, Sorsogon, and other municipalities, standing as a symbol of community effort, perseverance, and dedication to quality education. <br><br>Reference: OTSENTA ΝΑ ΚΑΜΙ ( Script for Stage Act adapted from Edna E. Diño's The GNHS: The First Fifty Years) (Written and translated by: Jayne Arianna Grace V. Gotera)
+                <div class="action-buttons-grid">
+                    <button class="action-button animate-in" style="animation-delay: 0.4s;" data-page="faculty">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty & Staff</span>
+                        <div class="description">Meet our dedicated teachers and staff</div>
+                    </button>
+                    
+                    <button class="action-button animate-in" style="animation-delay: 0.5s;" data-page="map">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Campus Map</span>
+                        <div class="description">Navigate our school campus</div>
+                    </button>
+                </div>
+                
+                <div class="about-grid">
+                    <div>
+                        <p class="animate-in" style="animation-delay: 0.6s;"></p>
+                        <p class="animate-in" style="animation-delay: 0.7s;"></p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-item animate-in" style="animation-delay: 0.8s;">
+                                <span class="stat-number" id="studentsCount">0</span>
+                                <span>Students</span>
+                            </div>
+                            <div class="stat-item animate-in" style="animation-delay: 0.9s;">
+                                <span class="stat-number" id="teachersCount">0</span>
+                                <span>Teachers</span>
+                            </div>
+                            <div class="stat-item animate-in" style="animation-delay: 1.0s;">
+                                <span class="stat-number" id="non-teachingCount">0</span>
+                                <span>Non-Teaching Staff</span>
+                            </div>
+                            <div class="stat-item animate-in" style="animation-delay: 1.1s;">
+                                <span class="stat-number" id="coursesCount">0</span>
+                                <span>Courses Offered</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image animate-in image-carousel" id="imageCarousel" style="animation-delay: 0.7s; overflow: hidden; border-radius: 12px; position: relative; width: 100%; height: 400px;">
+                        <img class="carousel-img" src="c:\Users\Lenovo\Downloads\prototype\5.jpg" alt="GNHS Campus" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 1s ease-in-out;">
+                        <img class="carousel-img" src="c:\Users\Lenovo\Downloads\prototype\4.jpg" alt="GNHS Campus" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out;">
+                        <img class="carousel-img" src="c:\Users\Lenovo\Downloads\prototype\3.jpg" alt="GNHS Campus" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out;">
+                        <img class="carousel-img" src="c:\Users\Lenovo\Downloads\prototype\2.jpg" alt="GNHS Campus" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out;">
+                        <img class="carousel-img" src="c:\Users\Lenovo\Downloads\prototype\1.jpg" alt="GNHS Campus" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out;">
+                    </div>
+                    <style>
+                        .image-carousel {
+                            position: relative;
+                        }
+                        .carousel-img {
+                            display: block;
+                        }
+                        .carousel-img:hover {
+                            opacity: 1 !important;
+                        }
+                    </style>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact-section" class="content-section">
+            <div class="section-overlay"></div>
+            <div class="section-content">
+                <h2 class="section-title animate-in">CONTACT & REQUESTS</h2>
+                <p class="section-subtitle animate-in" style="animation-delay: 0.2s;">Get in touch with us for inquiries, concerns, or document requests.</p>
+                
+                <div class="contact-container">
+                    <!-- EmailJS Contact Form -->
+                    <div class="contact-form animate-in" style="animation-delay: 0.4s;">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--dark-gray);">Send a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-control" name="from_name" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" name="from_email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <select class="form-control" name="subject" id="subject">
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Academic Concern">Academic Concern</option>
+                                    <option value="Admission Inquiry">Admission Inquiry</option>
+                                    <option value="Document Request">Document Request</option>
+                                    <option value="Technical Issue">Technical Issue</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="5" name="message" id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" id="sendButton">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info animate-in" style="animation-delay: 0.6s;">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--dark-gray);">Contact Information</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Bonifacio ST., Paradijon, Gubat, Sorsogon, Philippines, 4710</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Contact Number</h4>
+                                <p>(+63) 9637752999 </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>gubat_nhs@yahoo.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Office Hours</h4>
+                                <p>Monday - Friday: 7:30 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Curriculum Section -->
+        <section id="curriculum-section" class="content-section">
+            <div class="section-overlay"></div>
+            <div class="section-content">
+                <h2 class="section-title animate-in">CURRICULUM OVERVIEW</h2>
+                <p class="section-subtitle animate-in" style="animation-delay: 0.2s;">Our curriculum is designed to provide comprehensive education that prepares students for higher education and future careers.</p>
+                
+                <div class="action-buttons-grid">
+                    <button class="action-button animate-in" style="animation-delay: 0.4s;" data-page="academic">
+                        <i class="fas fa-book-open"></i>
+                        <span>ACADEMIC TRACK</span>
+                        <div class="description">College preparatory programs</div>
+                    </button>
+                    
+                    <button class="action-button animate-in" style="animation-delay: 0.5s;" data-page="techpro">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>TECHNICAL-VOCATIONAL-LIVELIHOOD TRACK</span>
+                        <div class="description">Technical-vocational programs</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== NEW PAGES ===== -->
+        
+        <!-- Faculty Page -->
+        <section id="faculty-page" class="page-section">
+            <div class="page-content">
+                <h1 class="page-title">FACULTY & STAFF</h1>
+                <p class="page-subtitle">Meet our dedicated team of educators and staff members</p>
+                
+                <!-- Collapsible Section for Administration -->
+                <div class="collapsible-section">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <h3>School Administration</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="faculty-grid" id="administrationGrid">
+                            <!-- Enhanced faculty cards will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collapsible Section for Department Heads -->
+                <div class="collapsible-section">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <h3>Department Heads/Area Chairperson</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="faculty-grid" id="departmentHeadsGrid">
+                            <!-- Enhanced department head cards will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collapsible Section for Departments -->
+                <div class="collapsible-section">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <h3>Departments</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="collapsible-content">
+                        <!-- English Department -->
+                        <div class="collapsible-section" style="margin-top: 1rem;">
+                            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                                <h4>ENGLISH DEPARTMENT (21)</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="collapsible-content">
+                                <div class="staff-list">
+                                    <div class="staff-item">Detera, Merriam Bless F. - MT 1</div>
+                                    <div class="staff-item">Dogillo, Darlene D. - T 1</div>
+                                    <div class="staff-item">Emutan, Gera H. - T 2</div>
+                                    <div class="staff-item">Endraca, Gigi G. - T 3</div>
+                                    <div class="staff-item">Engina, Arlene E. - T 3</div>
+                                    <div class="staff-item">Escalora, Kristine Clain D. - T3</div>
+                                    <div class="staff-item">Escanilla, Sheena Jane E. - T3</div>
+                                    <div class="staff-item">Escarcha, Charlie J. - MT 2</div>
+                                    <div class="staff-item">Escasinas, Evelyn E. - SpEt 1</div>
+                                    <div class="staff-item">Espinola, Lauree D. - T 3</div>
+                                    <div class="staff-item">Estares, Andrea C. - T 1</div>
+                                    <div class="staff-item">Forte, Lyra Eve G. - T 3</div>
+                                    <div class="staff-item">Frades, Maria Viel D. - T1</div>
+                                    <div class="staff-item">Gonzales, Catherine E. - T3</div>
+                                    <div class="staff-item">Gotera, Jayne Arriana Grace V. - T 3</div>
+                                    <div class="staff-item">Huerto, Karen E. - T 3</div>
+                                    <div class="staff-item">Loveria, Mycil E. - T3</div>
+                                    <div class="staff-item">Melgar, Rona A. - T3</div>
+                                    <div class="staff-item">Opalalic, Rochelle G. - MT 3</div>
+                                    <div class="staff-item">Paniergo, Carol E. - T 3</div>
+                                    <div class="staff-item">Yutan, Mary Jean A. - T 3</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mathematics Department -->
+                        <div class="collapsible-section" style="margin-top: 1rem;">
+                            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                                <h4>MATHEMATICS DEPARTMENT (16)</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="collapsible-content">
+                                <div class="staff-list">
+                                    <div class="staff-item">Asiado, Charlie H. - MT II</div>
+                                    <div class="staff-item">Balbediba, Joselito M. - MT III</div>
+                                    <div class="staff-item">Bolaños, Joanne Paul Lyn S. - T III</div>
+                                    <div class="staff-item">Codon, Jezel E. - T III</div>
+                                    <div class="staff-item">Diozon, Sherly E. - T III</div>
+                                    <div class="staff-item">Engay, Nathaniel B. - T III</div>
+                                    <div class="staff-item">Españo, Robeth F. - T III</div>
+                                    <div class="staff-item">Estremera, Maria Jennalyn V. - T IIII</div>
+                                    <div class="staff-item">Fajardo, April John E. - T II</div>
+                                    <div class="staff-item">Felicia, Ofelia E. - MT I</div>
+                                    <div class="staff-item">Funelas, Wella E. - T III</div>
+                                    <div class="staff-item">Jimenez, Jeffrey L. - T I</div>
+                                    <div class="staff-item">Melencion, Louiver F. - T III</div>
+                                    <div class="staff-item">Novero, Maria Carmen L. - T III</div>
+                                    <div class="staff-item">Pura, Zenia A. - T III</div>
+                                    <div class="staff-item">Sajut, Christina E. - T III</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Science Department -->
+                        <div class="collapsible-section" style="margin-top: 1rem;">
+                            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                                <h4>SCIENCE DEPARTMENT (20)</h4>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="collapsible-content">
+                                <div class="staff-list">
+                                    <div class="staff-item">Añonuevo, Jordan T. - T III</div>
+                                    <div class="staff-item">Bermoro, Adrian E. - T II</div>
+                                    <div class="staff-item">Bugna, Mary Grace E. - T III</div>
+                                    <div class="staff-item">Codon, Katherine F - T II</div>
+                                    <div class="staff-item">Digo, Miguel Jr. C. - T I</div>
+                                    <div class="staff-item">Enesio, Lorenza L. - T I</div>
+                                    <div class="staff-item">Engay, Jonnah E. - T I</div>
+                                    <div class="staff-item">Enorme, Agnes H. - MT I</div>
+                                    <div class="staff-item">Eresmas, Grace E. - T II</div>
+                                    <div class="staff-item">Escober, Lourdes C. - T II</div>
+                                    <div class="staff-item">Escolano, Ma. Elena E. - T III</div>
+                                    <div class="staff-item">Espinol, Chivas E. - T III</div>
+                                    <div class="staff-item">Estayan, Jonalyn E. - T I</div>
+                                    <div class="staff-item">Fajardo, Joy Christine G. - T III</div>
+                                    <div class="staff-item">Farenas, Ross Raymond F. - T I</div>
+                                    <div class="staff-item">Jose, Shenna B. - T III</div>
+                                    <div class="staff-item">Lacandula, Margery E. - T III</div>
+                                    <div class="staff-item">Moncada, Elsa E. - T I</div>
+                                    <div class="staff-item">Padrique, Maria Noriel E. - T I</div>
+                                    <div class="staff-item">Porcalla, Lynnan E. - MT II</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collapsible Section for Senior High School -->
+                <!-- Collapsible Section for Senior High School -->
+<div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <h3>Senior High School Faculty & Staff</h3>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="collapsible-content">
+        <!-- Administrative Department -->
+        <div class="collapsible-section" style="margin-top: 1rem;">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: linear-gradient(135deg, #4169E1, #1c49ff);">
+                <h4>ADMINISTRATIVE DEPARTMENT (4)</h4>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="collapsible-content">
+                <div class="staff-list">
+                    <div class="staff-item">Fazon, Sherry Mae Y. - AdAs II</div>
+                    <div class="staff-item">Figueras, John Paul D. - AO II</div>
+                    <div class="staff-item">Perez, Jan Paulene J. - Registrar I</div>
+                    <div class="staff-item">Pura, Elna E. - AdAs II</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SHS Faculty Male -->
+        <div class="collapsible-section" style="margin-top: 1rem;">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: linear-gradient(135deg, #2E8B57, #3CB371);">
+                <h4>SHS FACULTY MALE (27)</h4>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="collapsible-content">
+                <div class="staff-list">
+                    <div class="staff-item">Abache, Leo B. - T II</div>
+                    <div class="staff-item">Amor, Juniver L. - T I</div>
+                    <div class="staff-item">Bongon, Angelo M. - T III</div>
+                    <div class="staff-item">Encinares, Christian E. - T II</div>
+                    <div class="staff-item">Enguerra, Ronel E. - T I</div>
+                    <div class="staff-item">Ereño, Homer L. - T III</div>
+                    <div class="staff-item">Escasinas, Glenn D. - T II</div>
+                    <div class="staff-item">Esquivel, Richard S. - T III</div>
+                    <div class="staff-item">Estomata, Anecito E. - T I</div>
+                    <div class="staff-item">Fesalbon, Adrian E. - T III</div>
+                    <div class="staff-item">Ferreras, Raymond E. - T III</div>
+                    <div class="staff-item">Garido, John Mark N. - T I</div>
+                    <div class="staff-item">Gener, Loreto V. - T I</div>
+                    <div class="staff-item">Jimenez, Arnold R. - T I</div>
+                    <div class="staff-item">Labalan, Marjohn A. - T I</div>
+                    <div class="staff-item">Magdaraog, Rex S. - T I</div>
+                    <div class="staff-item">Pura, Tristan Jude G. - T I</div>
+                    <div class="staff-item">Pura, Vladimir B. - T I</div>
+                    <div class="staff-item">Reyes, Mark Joseph E. - T III</div>
+                    <div class="staff-item">Rodriguez, Jaymar M. - T I</div>
+                    <div class="staff-item">Rodriguez, Paul Christian D. - T I</div>
+                    <div class="staff-item">Salvadora, John Rey C. - T I</div>
+                    <div class="staff-item">Salvadora, Jose Lito A. - T I</div>
+                    <div class="staff-item">Sotto, Christopher P. - T I</div>
+                    <div class="staff-item">Tapia, Rogelio S. - T I</div>
+                    <div class="staff-item">Urbano, Rowell G. - T I</div>
+                    <div class="staff-item">Vidal, Chris Lorenz E. - T I</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SHS Faculty Female -->
+        <div class="collapsible-section" style="margin-top: 1rem;">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: linear-gradient(135deg, #8B4513, #A0522D);">
+                <h4>SHS FACULTY FEMALE (37)</h4>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="collapsible-content">
+                <div class="staff-list">
+                    <div class="staff-item">Atizado, Loida E. - T I</div>
+                    <div class="staff-item">Bosa, Jojean C. - T I</div>
+                    <div class="staff-item">Chavez, Mary Kris E. - T I</div>
+                    <div class="staff-item">Cordinete, Jennifer D. - MT II</div>
+                    <div class="staff-item">Dayanghirang, Remegia Q. - T III</div>
+                    <div class="staff-item">Deyto, Princess Mae M. - T III</div>
+                    <div class="staff-item">Dioto, Victoria M. - T III</div>
+                    <div class="staff-item">Doncillo, Cecille L. - T I</div>
+                    <div class="staff-item">Ebarle, Karen E. - T I</div>
+                    <div class="staff-item">Encinares, Charise E. - T I</div>
+                    <div class="staff-item">Enriquez, Mylene E. - T I</div>
+                    <div class="staff-item">Enverzo, Jehia Faye E. - T I</div>
+                    <div class="staff-item">Ergino, Janice D. - T I</div>
+                    <div class="staff-item">Ergina, Maria Pia D. - T I</div>
+                    <div class="staff-item">Ermogino, Maria Czarina E. - T I</div>
+                    <div class="staff-item">Ermonio, Izza Jane M. - T I</div>
+                    <div class="staff-item">Escarcha, Rosalin G. - T I</div>
+                    <div class="staff-item">Escoto, Jinky T. - T I</div>
+                    <div class="staff-item">Espineda, Michelle R. - T I</div>
+                    <div class="staff-item">Espineda, Regie Mae D. - T I</div>
+                    <div class="staff-item">Espineda, Rose Ann D. - T I</div>
+                    <div class="staff-item">Estipona, Cecille G. - T I</div>
+                    <div class="staff-item">Federio, April Rose E. - T I</div>
+                    <div class="staff-item">Felices, Ginalyn F. - T I</div>
+                    <div class="staff-item">Fulgar, Jinky S. - T I</div>
+                    <div class="staff-item">Gomez, Sheena E. - T I</div>
+                    <div class="staff-item">Gomez, Stephanie E. - T I</div>
+                    <div class="staff-item">Gonzaga, Catherin A. - T I</div>
+                    <div class="staff-item">Gorgonio, Jenelyn G. - T I</div>
+                    <div class="staff-item">Luis, Mary Jane F. - T I</div>
+                    <div class="staff-item">Manlulu, Jocelyn E. - T I</div>
+                    <div class="staff-item">Obogne, Mary Jane F. - T I</div>
+                    <div class="staff-item">Ofalsa, Aileen D. - T I</div>
+                    <div class="staff-item">Orcine, Mae E. - T I</div>
+                    <div class="staff-item">Pacuri, Amielyn G. - T I</div>
+                    <div class="staff-item">Pura, Mae Lyn G. - T I</div>
+                    <div class="staff-item">Vicera, Rebecca R. - T I</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        </section>
+        
+        <!-- Map Page -->
+        <section id="map-page" class="page-section">
+            <div class="page-content">
+                <h1 class="page-title">CAMPUS MAP</h1>
+                <p class="page-subtitle">Navigate through Gubat National High School Campus</p>
+                
+                <div class="map-container" id="mapContainer">
+                    <div class="map-instructions">
+                        <p><i class="fas fa-mouse-pointer"></i> Drag to pan</p>
+                        <p><i class="fas fa-search-plus"></i> Scroll to zoom</p>
+                        <p><i class="fas fa-keyboard"></i> Ctrl + +/- to zoom</p>
+                        <p><i class="fas fa-arrows-alt"></i> Use buttons below</p>
+                    </div>
+                    <div class="zoom-info" id="zoomInfo">Zoom: 100%</div>
+                    <div class="zoom-controls">
+                        <button class="zoom-btn" id="zoomIn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="zoom-btn" id="zoomOut">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="zoom-btn reset-btn" id="resetZoom">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <img src="https://i.imgur.com/4CvNdpH.png" alt="Campus Map" class="map-image" id="campusMap">
+                </div>  
+                
+                <div class="building-grid-container">
+                    <h3 class="building-grid-title">NAME/HISTORY OF BUILDINGS:</h3>
+                    
+                    <!-- UPDATED: Building buttons grid with 20 boxes -->
+                    <div class="building-buttons-grid" id="buildingButtonsGrid">
+                        <!-- Building buttons will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>     
+        </section>
+        
+        <!-- Academic Track Page -->
+        <section id="academic-page" class="page-section">
+            <div class="page-content">
+                <h1 class="page-title">ACADEMIC TRACK</h1>
+                <p class="page-subtitle">College preparatory programs for higher education</p>
+        
+                
+                <div style="margin-top: 2rem;">
+                    <div style="background: linear-gradient(135deg, #4169E1, #1c49ff); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-graduation-cap"></i> Program Overview</h3>
+                        <p>The Academic Track prepares students for college education with specialized strands that develop critical thinking, research skills, and academic excellence.</p>
+                    </div>
+                    
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">Available Strands:</h3>
+                    
+                    <!-- UPDATED: Strand buttons grid -->
+                    <div class="strand-buttons-grid">
+                        <button class="strand-button" data-strand="stem">
+                            <i class="fas fa-flask"></i>
+                            <span>STEM</span>
+                            <div class="strand-fullname">Science, Technology, Engineering, and Mathematics</div>
+                        </button>
+                        
+                        <button class="strand-button" data-strand="abm">
+                            <i class="fas fa-chart-line"></i>
+                            <span>ABM</span>
+                            <div class="strand-fullname">Accountancy, Business, and Management</div>
+                        </button>
+                        
+                        <button class="strand-button" data-strand="humss">
+                            <i class="fas fa-users"></i>
+                            <span>HUMSS</span>
+                            <div class="strand-fullname">Humanities and Social Sciences</div>
+                        </button>
+                        
+                        <button class="strand-button" data-strand="gas">
+                            <i class="fas fa-globe"></i>
+                            <span>GAS</span>
+                            <div class="strand-fullname">General Academic Strand</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tech Pro Track Page -->
+        <section id="techpro-page" class="page-section">
+            <div class="page-content">
+                <h1 class="page-title">Technical-Vocational-Livelihood Track</h1>
+                <p class="page-subtitle">Technical-vocational programs for career readiness</p>
+                
+                <div style="margin-top: 2rem;">
+                    <div style="background: linear-gradient(135deg, #2E8B57, #3CB371); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tools"></i> Program Overview</h3>
+                        <p>The TVL Track equips students with practical skills and technical knowledge for immediate employment or entrepreneurship after graduation.</p>
+                    </div>
+                    
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">Available Strands:</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div class="strand-card">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Technical-Vocational-Livelihood</h4>
+                            <p>Beauty/ Nail Care (NC II)<br>Hairdressing (NC II)<br>Wellness Massage (NC II)</p>
+                            <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"></p>
+                        </div>
+                        
+                        <div class="strand-card">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Technical-Vocational-Livelihood</h4>
+                            <p>Bread and Pastry Production (NC II)<br>Cookery (NC II)<br>Food and Beverage Services (NC II)</p>
+                            <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"></p>
+                        </div>
+                        
+                        <div class="strand-card">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Technical-Vocational-Livelihood</h4>
+                            <p>Computer Hardware Servicing (NC II)<br>Technical Drafting (NC II)</p>
+                            <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"></p>
+                        </div>
+                        
+                        <div class="strand-card">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Technical-Vocational-Livelihood</h4>
+                            <p>Dressmaking (NC II)<br>Tailoring (NC II)</p>
+                            <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"></p>
+                        </div>
+
+                        <div class="strand-card">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Technical-Vocational-Livelihood</h4>
+                            <p>Horticulture (NC II)</p>
+                            <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"></p>
+                        </div>
+
+                        <div class="strand-card">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Technical-Vocational-Livelihood</h4>
+                            <p>Shielded Metal Arc Welding (NC I)<br>Shielded Metal Arc Welding (NC II)</p>
+                            <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Calendar Page -->
+        <section id="calendar-page" class="page-section">
+            <div class="page-content">
+                <h1 class="page-title">EVENT CALENDAR</h1>
+                <p class="page-subtitle">Stay updated with school events and activities</p>
+                
+                <div class="calendar-container">
+                    <img src="White Grey Simple Minimalist 2024 Year Calendar.jpg" alt="School Year 2023-2024 Calendar" style="width: 100%; max-width: 850px; height: auto; border-radius: 12px;">
+                </div>
+ 
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">Upcoming Events:</h3>
+                    <div style="background: #f9f9f9; border-radius: 12px; padding: 1.5rem;">
+                        <!-- New Event Box Added -->
+                        <div style="display: grid; grid-template-columns: auto 1fr; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="background: #FF6B6B; color: white; padding: 0.5rem 1rem; border-radius: 8px; text-align: center;">
+                                <div style="font-weight: bold;">MAR</div>
+                                <div>25</div>
+                            </div>
+                            <div>
+                                <strong>ENROLLMENT PERIOD BEGINS</strong>
+                                <p style="margin-top: 0.5rem; color: #666;">Start of enrollment for SY 2024-2025</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: auto 1fr; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="background: var(--secondary); color: white; padding: 0.5rem 1rem; border-radius: 8px; text-align: center;">
+                                <div style="font-weight: bold;">MAR</div>
+                                <div>26</div>
+                            </div>
+                            <div>
+                                <strong>GRADE 10 COMPLETION</strong>
+                                <p style="margin-top: 0.5rem; color: #666;">=========</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: auto 1fr; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="background: var(--dark-green); color: white; padding: 0.5rem 1rem; border-radius: 8px; text-align: center;">
+                                <div style="font-weight: bold;">MAR</div>
+                                <div>27</div>
+                            </div>
+                            <div>
+                                <strong>GRADE 12 GRADUATION</strong>
+                                <p style="margin-top: 0.5rem; color: #666;">7:00 a.m. in Ramos MPB</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: auto 1fr; gap: 1rem;">
+                            <div style="background: var(--gold); color: var(--dark-gray); padding: 0.5rem 1rem; border-radius: 8px; text-align: center;">
+                                <div style="font-weight: bold;">MAR</div>
+                                <div>27</div>
+                            </div>
+                            <div>
+                                <strong>GRADE 11 RECOGNITION</strong>
+                                <p style="margin-top: 0.5rem; color: #666;">after the grade 12 graduation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Page -->
+        <section id="faq-page" class="page-section">
+            <div class="page-content">
+                <h1 class="page-title">FREQUENTLY ASKED QUESTIONS</h1>
+                <p class="page-subtitle">Find answers to common questions about GNHS</p>
+                
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-question-circle"></i>
+                            What are the school hours? 
+                        </div>
+                        <div class="faq-answer">
+                            Flag raising ceremony is at 7:00 AM. Classes start at 7:30 AM and end at 4:00 PM, Monday to Friday. Some special programs may have different schedules. 
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-question-circle"></i>
+                            Where can I enroll? 
+                        </div>
+                        <div class="faq-answer">
+                            You can enroll at the office if the registrar on the first floor of (name of the building). They are open from 8:00 AM to 5:00 PM, Monday to Friday. 
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-question-circle"></i>
+                            What are the requirements for enrollment? 
+                        </div>
+                        <div class="faq-answer">
+                           Requirements for Enrollment: <br>1. School Form 9 (original copy) <br>2. School Form 10 (permanent record IF available) <br>3. Photocopy of PSA issued birth certificate <br>4. Certificate of Good Moral Character 
+                           </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-question-circle"></i>
+                            What tracks are available in Senior High School?
+                        </div>
+                        <div class="faq-answer">
+                            We offer Academic Track <br>• Accountancy, Business and Management (ABM)<br>•Humanities and Social Sciences (HUMSS)<br>•General Academic Strand (GAS)<br>•Science, Technology, Engineering and Mathematics (STEM)  <br>and Technical Vocational Livelihood Track (TVL) <br>• Home Economics <br>-Cookery <br>-Bread and Pastry Production (BPP) <br>-Garments <br>• Industrial Arts <br>-Shielded Metal Arc Welding (SMAW) <br>• Agri-Fishery Arts <br>-Agricultural Crops Production <br>• Information and Communication Technology (ICT) <br>-Computer Systems Servicing (CSS).
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-question-circle"></i>
+                            Qualifications: GERRY ROXAS LEADERSHIP AWARD (GRLA) 2025 SELECTION 
+                        </div>
+                        <div class="faq-answer">
+                            GUIDELINES-CRITERIA: <br>The Gerry Roxas Leadership Award (GRLA) is given to a 12th-grade student leader who possesses the qualities of service, integrity, and excellence. Students who have already received this award in SY 2016-2019 are not eligible for the 2025 search for outstanding GRLA.  <br><br>The selected candidate should have the following GRF core values as criteria with the corresponding percentage:  <br>a. Integrity (30%) From grades 7-12, he/she must have shown good moral character and manifested high ethical standards of honesty, transparency, and accountability in managing school projects and activities, handling funds and properties. He/she must not have any disciplinary records. <br>b. Service (30%) - The candidate should be the president or an officer of a major/minor organization and has started or led various projects and activities to promote the well-being of their school and community and serve as a role model. <br><br>Note: If the Candidate is involved in several organizations, select the position with the highest points specified in the score sheet. Other involvements can be added to the extra-curricular activities <br><br>c. Excellence (30%) The student must belong to the top 10 percent of the senior high school batch. He/she has maintained an average of not less than 85% and has exhibited the ability to influence, motivate, and develop his/her peers to reach common purposes and achieve common goals. <br>d. Extra-Curricular Activities w/ Certificates (10%) The candidate can submit a listing of active membership involvements in other school activities, programs, projects, and organizations that he/she is affiliated with, together with the corresponding certificates for the authentication process. <br><br>Guidelines to compute the points earned by the candidate are found in the Score Sheet. Final points shall be recorded in the summary score sheet section found in the GRLA Information Sheet (GIS). This shall be filled up by the Adviser, authenticated by the Guidance Counselor, and approved by the principal after the selected awardee fills out the form. <br><br>Selection Committee: Before the Graduation Ceremony, the School Administration must organize a Selection Committee, preferably composed of the following: <br>● Adviser of the 12th Grade Batch makes a shortlist of recommended candidates for the award, claims a score sheet from the principal (form provided in the GRLA kit), and makes a computation based on the criteria set forth by the GRF. This form will then be submitted to the Guidance Counselor. <br>● Guidance Counselor consolidates and ranks the forms. The candidates with the highest points must be authenticated before recommending to the principal. <br>● School Principal approves the endorsed recipient as long as there is an authentication from the Guidance Counselor.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-question-circle"></i>
+                            School RULES and REGULATION 
+                        </div>
+                        <div class="faq-answer">
+                            *****
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-logo">GUBAT NATIONAL HIGH SCHOOL</div>
+        <p class="footer-text">Empowering students through quality education since 1965.</p>
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/p/Gubat-National-High-School-100057197990365/" target="_blank" style="text-decoration: none;">
+                <div class="social-link"><i class="fab fa-facebook-f"></i></div>
+            </a>
+        </div>  
+        
+        <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">&copy; 2023 Gubat National High School. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const sidebarMenu = document.getElementById('sidebarMenu');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const announcementsContainer = document.getElementById('announcementsContainer');
+        const contactForm = document.getElementById('contactForm');
+        const indicatorDots = document.querySelectorAll('.indicator-dot');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageTransition = document.getElementById('pageTransition');
+        const backButton = document.getElementById('backButton');
+        const actionButtons = document.querySelectorAll('.action-button');
+        const contentSections = document.querySelectorAll('.content-section');
+        const pageSections = document.querySelectorAll('.page-section');
+        const sendButton = document.getElementById('sendButton');
+        const introOverlay = document.getElementById('introOverlay');
+        const administrationGrid = document.getElementById('administrationGrid');
+        const departmentHeadsGrid = document.getElementById('departmentHeadsGrid');
+        const buildingButtonsGrid = document.getElementById('buildingButtonsGrid');
+        
+        // NEW: Modal elements
+        const strandModal = document.getElementById('strandModal');
+        const strandModalClose = document.getElementById('strandModalClose');
+        const strandModalTitle = document.getElementById('strandModalTitle');
+        const strandModalIcon = document.getElementById('strandModalIcon');
+        const strandModalContent = document.getElementById('strandModalContent');
+        
+        const buildingModal = document.getElementById('buildingModal');
+        const buildingModalClose = document.getElementById('buildingModalClose');
+        const buildingModalTitle = document.getElementById('buildingModalTitle');
+        const buildingModalImage = document.getElementById('buildingModalImage');
+        const buildingModalContent = document.getElementById('buildingModalContent');
+        
+        // Map zoom variables
+        let scale = 1;
+        let posX = 0;
+        let posY = 0;
+        let isDragging = false;
+        let startX, startY;
+        
+        // Current page state
+        let currentPage = 'main';
+        
+        // Data
+        const announcements = [
+            {
+                date: "January 7, 2026",
+                title: "𝗦𝗗𝗢 𝗦𝗼𝗿𝘀𝗼𝗴𝗼𝗻 𝗕𝗿𝗶𝗻𝗴𝘀 𝗧𝗲𝗰𝗵-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 𝘁𝗼 𝗔𝗗𝗠 𝗦𝘁𝘂𝗱𝗲𝗻𝘁𝘀 𝗧𝗵𝗿𝗼𝘂𝗴𝗵 𝗧𝗮𝗯𝗹𝗲𝘁 𝗗𝗶𝘀𝘁𝗿𝗶𝗯𝘂𝘁𝗶𝗼𝗻",
+                content: "In support of DepEd's thrust to make education inclusive and relevant through technology-enabled learning, the Sorsogon Schools Division Office distributes tablets to ADM learners at Gubat National High School on January 7, 2026. Despite continuous rain, division and school officials ensure that the activity pushes through so learners receive these essential educational tools. <br>The distribution was supervised by Schools Division Superintendent Jose L. Doncillo, CESO V, in coordination with SGOD Chief John Rey J. Perez, IT Officer John C. Hidea, and ADM Focal Person Elvie Figueroa. Also present was Gubat North Central School Principal Leny E. Codon, whose support highlighted strong coordination and shared responsibility among offices in implementing educational programs. <br> Prior to the distribution, an orientation on the responsible use, proper handling, maintenance, and basic troubleshooting of the devices was conducted by the IT Officer for learners, parents, and guardians. The session followed DepEd guidelines on ICT resource management and emphasized the Schools Division Office's commitment to providing continuous technical support. <br> After the orientation, tablets were officially distributed to forty-five (45) ADM learners. Parents or guardians signed acceptance forms, signifying accountability for the proper use and care of the devices in accordance with DepEd protocols. <br> In his message, Superintendent Doncillo encouraged learners to maximize the tablets for academic purposes while developing responsibility and self-discipline. He emphasized that all learners, regardless of background or learning modality, deserve equal opportunities, particularly in bridging the digital divide through flexible learning.The program concluded with a musical presentation by the students as a gesture of gratitude to the division personnel and school administrators. The tablet distribution marked a significant step in strengthening instructional support for ADM learners. It also underscored the Schools Division Office's continuing efforts to enhance non-traditional learning modes and promote equitable access to education through technology. <br> | 𝘷𝘪𝘢 𝘊𝘦𝘢𝘳𝘢 𝘔𝘢𝘳𝘨𝘢𝘳𝘦𝘵𝘵𝘦 𝘍𝘪𝘥𝘦𝘭𝘴𝘰𝘯, 𝘋𝘉 𝘕𝘦𝘸𝘴 𝘌𝘥𝘪𝘵𝘰𝘳 <br> 𝘗𝘩𝘰𝘵𝘰 𝘊𝘰𝘶𝘳𝘵𝘦𝘴𝘺 𝘰𝘧 𝘚𝘪𝘳 𝘈𝘭𝘣𝘦𝘳𝘵 𝘌𝘴𝘱𝘢𝘭𝘥𝘰𝘯, 𝘍𝘪𝘭𝘪𝘱𝘪𝘯𝘰 𝘋𝘦𝘱𝘢𝘳𝘵𝘮𝘦𝘯𝘵 𝘏𝘦𝘢𝘥 𝘛𝘦𝘢𝘤𝘩𝘦𝘳",
+                image: "https://i.imgur.com/VtcObOL.jpeg"
+            },
+            {
+                date: "March 15, 2024",
+                title: "𝗚𝗡𝗛𝗦 𝗔𝗻𝗻𝘂𝗮𝗹 𝗜𝗻𝘁𝗿𝗮𝗺𝘂𝗿𝗮𝗹𝘀 𝟮𝟬𝟮𝟰 𝗥𝗲𝘀𝘂𝗹𝘁𝘀",
+                content: "The GNHS Annual Intramurals 2024 concluded with great success! After three days of intense competition, the Red Team emerged as the overall champion with a total of 245 points. The Blue Team secured second place with 218 points, followed by the Yellow Team with 195 points. <br><br>Highlights of the event:<br>• Basketball Finals: Red Team defeated Blue Team 78-72<br>• Volleyball: Yellow Team won against Green Team in straight sets<br>• Athletics: 15 new school records were set in track and field events<br>• Cheerdance Competition: Red Team's performance earned them the championship<br><br>Special awards were given to:<br>• MVP: John Michael Reyes (Red Team)<br>• Best in Sportsmanship: Maria Santos (Yellow Team)<br>• Most Improved Athlete: Carlos Gomez (Blue Team)<br><br>The closing ceremony featured a spectacular fireworks display and awarding of medals. Congratulations to all participants for showcasing sportsmanship and excellence!",
+                image: "https://i.imgur.com/example2.jpg"
+            }
+        ];
+        
+        // NEW: Enhanced Faculty Data with picture frames
+        const administrationFaculty = [
+            {
+                name: "AVE E. MENDIZABAL",
+                position: "Secondary School Principal III",
+                department: "Administration",
+                email: "principal@gnhs.edu",
+                phone: "(+63) 963-775-2999",
+                image: "https://i.imgur.com/placeholder-avatar1.jpg",
+                frameType: "gold"
+            },
+            {
+                name: "MARIA LUCIA E. BALON",
+                position: "Asst. School Principal II",
+                department: "Administration",
+                email: "asst.principal@gnhs.edu",
+                phone: "(+63) 912-345-6789",
+                image: "https://i.imgur.com/placeholder-avatar2.jpg",
+                frameType: "silver"
+            },
+            {
+                name: "EMERSON B. ERESMAS",
+                position: "HT VI, English Department Head",
+                department: "English",
+                email: "english.dept@gnhs.edu",
+                phone: "(+63) 923-456-7890",
+                image: "https://i.imgur.com/placeholder-avatar3.jpg",
+                frameType: "gold"
+            },
+            {
+                name: "DOLORES E. ENDRACA",
+                position: "HT V, Science Department Head",
+                department: "Science",
+                email: "science.dept@gnhs.edu",
+                phone: "(+63) 934-567-8901",
+                image: "https://i.imgur.com/placeholder-avatar4.jpg",
+                frameType: "gold"
+            },
+            {
+                name: "ALBERT F. ESPALDON",
+                position: "HT I, Filipino Department Head",
+                department: "Filipino",
+                email: "filipino.dept@gnhs.edu",
+                phone: "(+63) 945-678-9012",
+                image: "https://i.imgur.com/placeholder-avatar5.jpg",
+                frameType: "silver"
+            },
+            {
+                name: "FLORISSA D. ESQUEJO",
+                position: "HT III, MAPEH Department Head",
+                department: "MAPEH",
+                email: "mapeh.dept@gnhs.edu",
+                phone: "(+63) 956-789-0123",
+                image: "https://i.imgur.com/placeholder-avatar6.jpg",
+                frameType: "silver"
+            },
+            {
+                name: "ANDREA KRISTINE G. ESTOCADA",
+                position: "HT III, AP Department Head",
+                department: "Araling Panlipunan",
+                email: "ap.dept@gnhs.edu",
+                phone: "(+63) 967-890-1234",
+                image: "https://i.imgur.com/placeholder-avatar7.jpg",
+                frameType: "silver"
+            },
+            {
+                name: "MA. ALMA E. ESTONANTO",
+                position: "HT III, TLE Department Head",
+                department: "TLE",
+                email: "tle.dept@gnhs.edu",
+                phone: "(+63) 978-901-2345",
+                image: "https://i.imgur.com/placeholder-avatar8.jpg",
+                frameType: "silver"
+            },
+            {
+                name: "MARILYN J. FERRERAS",
+                position: "HT III, Math Department Head",
+                department: "Mathematics",
+                email: "math.dept@gnhs.edu",
+                phone: "(+63) 989-012-3456",
+                image: "https://i.imgur.com/placeholder-avatar9.jpg",
+                frameType: "gold"
+            },
+            {
+                name: "HEIDE E. HUERTAS",
+                position: "HT III, ESP Department Head",
+                department: "Edukasyon sa Pagpapakatao",
+                email: "esp.dept@gnhs.edu",
+                phone: "(+63) 990-123-4567",
+                image: "https://i.imgur.com/placeholder-avatar10.jpg",
+                frameType: "silver"
+            }
+        ];
+        
+        // NEW: Building Data with 20 buildings
+        const buildingData = [
+            {
+                id: "ramos",
+                title: "Ramos MPB",
+                image: "https://i.imgur.com/mb2HPIa.jpeg",
+                formerName: "Formerly: GNHS Multi-Purpose Building",
+                homage: "Homage to: Deogracias B. Ramos Jr.",
+                description: "Congressman of Sorsogon 2nd District"
+            },
+            {
+                id: "andres",
+                title: "Andres Bldg.",
+                image: "https://i.imgur.com/vMuVIwD.jpeg",
+                formerName: "Formerly: BEFF 3",
+                homage: "Homage to: Andres Pura",
+                description: "School principal of Gubat National High School from 1957 to 1967."
+            },
+            {
+                id: "vida",
+                title: "Vida Hall",
+                image: "https://i.imgur.com/placeholder-building1.jpg",
+                formerName: "Formerly: Main Academic Building",
+                homage: "Homage to: Emiliano Vida",
+                description: "First principal of Gubat Junior High School (1945)"
+            },
+            {
+                id: "balaguer",
+                title: "Balaguer Library",
+                image: "https://i.imgur.com/placeholder-building2.jpg",
+                formerName: "Formerly: Main Library",
+                homage: "Homage to: Angel Rocha Balaguer",
+                description: "Founder of Gubat Junior High School"
+            },
+            {
+                id: "escudero",
+                title: "Escudero Science Lab",
+                image: "https://i.imgur.com/placeholder-building3.jpg",
+                formerName: "Formerly: Science Building",
+                homage: "Homage to: Governor Salvador Escudero",
+                description: "Supporter of the school's establishment"
+            },
+            {
+                id: "garcia",
+                title: "Garcia Gymnasium",
+                image: "https://i.imgur.com/placeholder-building4.jpg",
+                formerName: "Formerly: School Gym",
+                homage: "Homage to: Mayor Cayetano Garcia",
+                description: "Early supporter of school development"
+            },
+            {
+                id: "villaroja",
+                title: "Villaroja Admin Bldg.",
+                image: "https://i.imgur.com/placeholder-building5.jpg",
+                formerName: "Formerly: Administration Building",
+                homage: "Homage to: Leonor Villaroja",
+                description: "Key supporter in school's early years"
+            },
+            {
+                id: "tan",
+                title: "Tan Computer Lab",
+                image: "https://i.imgur.com/placeholder-building6.jpg",
+                formerName: "Formerly: Computer Center",
+                homage: "Homage to: Pedro S. Tan",
+                description: "Assisted in making GNHS a national high school"
+            },
+            {
+                id: "marcos",
+                title: "Marcos Annex",
+                image: "https://i.imgur.com/placeholder-building7.jpg",
+                formerName: "Formerly: New Classroom Building",
+                homage: "Homage to: President Ferdinand Marcos",
+                description: "Under whose administration GNHS became national"
+            },
+            {
+                id: "castro",
+                title: "Castro Bldg.",
+                image: "https://i.imgur.com/placeholder-building8.jpg",
+                formerName: "Formerly: BEFF 1",
+                homage: "Homage to: Socorro de Castro",
+                description: "Proposed name change to Gubat National Comprehensive High School"
+            },
+            {
+                id: "rocha",
+                title: "Rocha Hall",
+                image: "https://i.imgur.com/placeholder-building9.jpg",
+                formerName: "Formerly: Social Hall",
+                homage: "Homage to: Angel Rocha Balaguer",
+                description: "School founder's family name"
+            },
+            {
+                id: "paradijon",
+                title: "Paradijon Gate",
+                image: "https://i.imgur.com/placeholder-building10.jpg",
+                formerName: "Formerly: Main Gate",
+                homage: "Homage to: Barangay Paradijon",
+                description: "Location of GNHS campus"
+            },
+            {
+                id: "sorsogon",
+                title: "Sorsogon Bldg.",
+                image: "https://i.imgur.com/placeholder-building11.jpg",
+                formerName: "Formerly: Provincial Building",
+                homage: "Homage to: Sorsogon Province",
+                description: "Home province of GNHS"
+            },
+            {
+                id: "bonifacio",
+                title: "Bonifacio Wing",
+                image: "https://i.imgur.com/placeholder-building12.jpg",
+                formerName: "Formerly: West Wing",
+                homage: "Homage to: Bonifacio Street",
+                description: "Street where GNHS is located"
+            },
+            {
+                id: "jhs",
+                title: "JHS Building",
+                image: "https://i.imgur.com/placeholder-building13.jpg",
+                formerName: "Formerly: Junior High School Building",
+                homage: "Historical Reference",
+                description: "Original name of the school (1945)"
+            },
+            {
+                id: "shs",
+                title: "SHS Building",
+                image: "https://i.imgur.com/placeholder-building14.jpg",
+                formerName: "Formerly: Senior High School Building",
+                homage: "Modern Addition",
+                description: "Added when SHS program was implemented"
+            },
+            {
+                id: "tvl",
+                title: "TVL Workshop",
+                image: "https://i.imgur.com/placeholder-building15.jpg",
+                formerName: "Formerly: Vocational Building",
+                homage: "Technical-Vocational-Livelihood",
+                description: "For practical skills training"
+            },
+            {
+                id: "stem",
+                title: "STEM Laboratory",
+                image: "https://i.imgur.com/placeholder-building16.jpg",
+                formerName: "Formerly: Science Lab 2",
+                homage: "Academic Track",
+                description: "For Science, Technology, Engineering & Mathematics"
+            },
+            {
+                id: "library",
+                title: "Learning Resource Center",
+                image: "https://i.imgur.com/placeholder-building17.jpg",
+                formerName: "Formerly: School Library",
+                homage: "Knowledge Hub",
+                description: "Main library and research center"
+            },
+            {
+                id: "canteen",
+                title: "School Canteen",
+                image: "https://i.imgur.com/placeholder-building18.jpg",
+                formerName: "Formerly: Cafeteria",
+                homage: "Nutrition Center",
+                description: "Student dining and recreation area"
+            }
+        ];
+        
+        // NEW: Strand data
+        const strandData = {
+            stem: {
+                title: "STEM",
+                fullName: "Science, Technology, Engineering, and Mathematics",
+                icon: "fas fa-flask",
+                description: "The Science, Technology, Engineering, and Mathematics (STEM) strand is designed to develop learners' scientific literacy, analytical thinking, and problem-solving skills through advanced instruction in science and mathematics. In accordance with the Senior High School curriculum, this strand prepares students for higher education and careers in science-related, technological, engineering, and medical fields by emphasizing research, experimentation, and evidence-based reasoning.",
+                skills: [
+                    "Analytical and critical thinking skills",
+                    "Scientific inquiry and research skills",
+                    "Problem-solving and logical reasoning",
+                    "Mathematical proficiency and data analysis",
+                    "Ability to apply scientific concepts to real-world situations"
+                ]
+            },
+            abm: {
+                title: "ABM",
+                fullName: "Accountancy, Business, and Management",
+                icon: "fas fa-chart-line",
+                description: "The Accountancy, Business, and Management (ABM) strand focuses on the development of financial literacy, business competence, and managerial skills. Aligned with the Senior High School curriculum, this strand equips learners with knowledge in accounting, entrepreneurship, marketing, and organizational management, preparing them for business-related higher education and professional practice.",
+                skills: [
+                    "Financial and numerical competence",
+                    "Strategic planning and decision-making skills",
+                    "Leadership and organizational ability",
+                    "Communication and presentation skills",
+                    "Analytical thinking in business contexts"
+                ]
+            },
+            humss: {
+                title: "HUMSS",
+                fullName: "Humanities and Social Sciences",
+                icon: "fas fa-users",
+                description: "The Humanities and Social Sciences (HUMSS) strand is designed to enhance learners' understanding of human behavior, social structures, and cultural dynamics. In line with the Senior High School curriculum framework, this strand prepares students for disciplines such as education, law, social sciences, communication, and public service through critical analysis, research, and effective communication.",
+                skills: [
+                    "Critical and reflective thinking",
+                    "Research and analytical writing skills",
+                    "Effective oral and written communication",
+                    "Social awareness and ethical reasoning",
+                    "Ability to analyze societal issues and human interactions"
+                ]
+            },
+            gas: {
+                title: "GAS",
+                fullName: "General Academic Strand",
+                icon: "fas fa-globe",
+                description: "The General Academic Strand (GAS) provides a broad academic foundation that allows Senior High School learners to explore different disciplines across sciences, humanities, and social sciences. It is designed for students who are still undecided of their preferred career path and prepares them for higher education in a variety of fields.",
+                skills: [
+                    "Critical and Analytical thinking",
+                    "Research and study skills",
+                    "Ability to integrate knowledge across disciplines",
+                    "Effective communication skills",
+                    "Adaptability and decision-making for future career choices"
+                ]
+            }
+        };
+        
+        // Search data
+        const searchData = [
+            { title: "Mission and Vision", category: "About Us", link: "#home-section" },
+            { title: "Quarterly Examinations", category: "Announcements", link: "#announcements-section" },
+            { title: "Faculty and Staff", category: "About Us", link: "#faculty-page", page: "faculty" },
+            { title: "Campus Map", category: "About Us", link: "#map-page", page: "map" },
+            { title: "Contact Form", category: "Contacts", link: "#contact-section" },
+            { title: "Academic Track", category: "Curriculum", link: "#academic-page", page: "academic" },
+            { title: "Tech Pro Track", category: "Curriculum", link: "#techpro-page", page: "techpro" },
+            { title: "Event Calendar", category: "Announcements", link: "#calendar-page", page: "calendar" },
+            { title: "Frequently Asked Questions", category: "Announcements", link: "#faq-page", page: "faq" },
+            { title: "Request Forms", category: "Contacts", link: "#contact-section" },
+            { title: "School Intramurals", category: "Announcements", link: "#announcements-section" },
+            { title: "Scholarship Applications", category: "Announcements", link: "#announcements-section" }
+        ];
+        
+        // Initialize the portal
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle intro animation
+            setTimeout(() => {
+                introOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    introOverlay.style.display = 'none';
+                }, 1000);
+            }, 2000); // Show intro for 2 seconds
+            
+            // Initialize image carousel
+            const carousel = document.getElementById('imageCarousel');
+            if (carousel) {
+                const images = carousel.querySelectorAll('.carousel-img');
+                let currentIndex = 0;
+                
+                function rotateImages() {
+                    images.forEach((img, index) => {
+                        img.style.opacity = index === currentIndex ? '1' : '0';
+                    });
+                    currentIndex = (currentIndex + 1) % images.length;
+                }
+                
+                setInterval(rotateImages, 3000);
+            }
+            
+            // Load announcements
+            loadAnnouncements();
+            
+            // Animate statistics
+            animateStatistics();
+            
+            // Set up smooth scrolling
+            setupSmoothScrolling();
+            
+            // Set up intersection observer for scroll indicator
+            setupScrollObserver();
+            
+            // Initialize map zoom functionality
+            initMapZoom();
+            
+            // Generate enhanced faculty cards
+            generateAdministrationFaculty();
+            generateDepartmentHeads();
+            
+            // Generate building buttons
+            generateBuildingButtons();
+            
+            // Sidebar menu toggle
+            hamburgerMenu.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', toggleSidebar);
+            
+            // Menu item click handlers
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    if (page) {
+                        navigateToPage(page);
+                    } else {
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        // Scroll to section
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Update active nav link
+                        updateActiveNavLink(targetId);
+                    }
+                    
+                    // Close sidebar
+                    toggleSidebar();
+                });
+            });
+            
+            // Nav link click handlers
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    
+                    // Navigate back to main if needed
+                    if (currentPage !== 'main') {
+                        navigateToMain();
+                        setTimeout(() => {
+                            const targetSection = document.querySelector(targetId);
+                            if (targetSection) {
+                                window.scrollTo({
+                                    top: targetSection.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }, 600);
+                    } else {
+                        // Update active nav link
+                        updateActiveNavLink(targetId);
+                        
+                        // Scroll to section
+                        const targetSection = document.querySelector(targetId);
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Action button click handlers
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    navigateToPage(page);
+                });
+            });
+            
+            // Back button click handler
+            backButton.addEventListener('click', navigateToMain);
+            
+            // Search functionality
+            searchInput.addEventListener('input', handleSearch);
+            searchInput.addEventListener('focus', function() {
+                if (this.value.trim().length > 0) {
+                    searchResults.style.display = 'block';
+                }
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // EmailJS Contact form submission
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get the submit button
+                const submitBtn = sendButton;
+                const originalText = submitBtn.innerHTML;
+                
+                // Show sending state
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+       
+                emailjs.sendForm('service_9xl2y1q', 'template_ux3toks', this)
+                    .then(function(response) {
+                        console.log('SUCCESS!', response.status, response.text);
+                        
+                        // Show success message
+                        showNotification('Your message has been sent successfully! We will get back to you soon.', 'success');
+                        
+                        // Update button
+                        submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                        submitBtn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                        submitBtn.style.color = 'white';
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Reset button after 3 seconds
+                        setTimeout(() => {
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.style.background = '';
+                            submitBtn.style.color = '';
+                            submitBtn.disabled = false;
+                        }, 3000);
+                    }, function(error) {
+                        console.log('FAILED...', error);
+                        
+                        // Show error message
+                        showNotification('Failed to send message. Please try again or contact us directly at gubat_nhs@yahoo.com', 'warning');
+                        
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    });
+                
+                return false;
+            });
+            
+            // NEW: Strand button click handlers
+            const strandButtons = document.querySelectorAll('.strand-button');
+            strandButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const strand = this.getAttribute('data-strand');
+                    openStrandModal(strand);
+                });
+            });
+            
+            // NEW: Building button click handlers will be added in generateBuildingButtons()
+            
+            // NEW: Modal close handlers
+            strandModalClose.addEventListener('click', function() {
+                strandModal.classList.remove('active');
+            });
+            
+            buildingModalClose.addEventListener('click', function() {
+                buildingModal.classList.remove('active');
+            });
+            
+            // Close modals when clicking outside
+            strandModal.addEventListener('click', function(e) {
+                if (e.target === strandModal) {
+                    strandModal.classList.remove('active');
+                }
+            });
+            
+            buildingModal.addEventListener('click', function(e) {
+                if (e.target === buildingModal) {
+                    buildingModal.classList.remove('active');
+                }
+            });
+            
+            // Add interactive hover effects to cards
+            addInteractiveEffects();
+            
+            // Add hover effect to header links
+            setupHeaderHoverEffects();
+        });
+        
+        // Generate enhanced administration faculty cards
+        function generateAdministrationFaculty() {
+            if (!administrationGrid) return;
+            
+            // Take first 5 for administration
+            const adminFaculty = administrationFaculty.slice(0, 5);
+            
+            adminFaculty.forEach(faculty => {
+                const facultyCard = document.createElement('div');
+                facultyCard.className = `faculty-card-enhanced ${faculty.frameType}-frame`;
+                
+                const frameClass = `${faculty.frameType}-frame`;
+                
+                facultyCard.innerHTML = `
+                    <div class="faculty-frame ${frameClass}">
+                        <img src="${faculty.image}" alt="${faculty.name}" class="faculty-img-enhanced">
+                    </div>
+                    <h3 class="faculty-name-enhanced">${faculty.name}</h3>
+                    <p class="faculty-position-enhanced">${faculty.position}</p>
+                    <div class="faculty-department">${faculty.department}</div>
+                    <div class="faculty-contact">
+                        <p><i class="fas fa-envelope"></i> ${faculty.email}</p>
+                        <p><i class="fas fa-phone"></i> ${faculty.phone}</p>
+                    </div>
+                `;
+                
+                administrationGrid.appendChild(facultyCard);
+            });
+        }
+        
+        // Generate enhanced department heads cards
+        function generateDepartmentHeads() {
+            if (!departmentHeadsGrid) return;
+            
+            // Take next 5 for department heads
+            const headsFaculty = administrationFaculty.slice(5, 10);
+            
+            headsFaculty.forEach(faculty => {
+                const facultyCard = document.createElement('div');
+                facultyCard.className = `faculty-card-enhanced ${faculty.frameType}-frame`;
+                
+                const frameClass = `${faculty.frameType}-frame`;
+                
+                facultyCard.innerHTML = `
+                    <div class="faculty-frame ${frameClass}">
+                        <img src="${faculty.image}" alt="${faculty.name}" class="faculty-img-enhanced">
+                    </div>
+                    <h3 class="faculty-name-enhanced">${faculty.name}</h3>
+                    <p class="faculty-position-enhanced">${faculty.position}</p>
+                    <div class="faculty-department">${faculty.department}</div>
+                    <div class="faculty-contact">
+                        <p><i class="fas fa-envelope"></i> ${faculty.email}</p>
+                        <p><i class="fas fa-phone"></i> ${faculty.phone}</p>
+                    </div>
+                `;
+                
+                departmentHeadsGrid.appendChild(facultyCard);
+            });
+        }
+        
+        // Generate building buttons
+        function generateBuildingButtons() {
+            if (!buildingButtonsGrid) return;
+            
+            buildingData.forEach((building, index) => {
+                const buildingButton = document.createElement('button');
+                buildingButton.className = 'building-button';
+                buildingButton.setAttribute('data-building', building.id);
+                
+                // Different icons for variety
+                const icons = [
+                    'fas fa-building',
+                    'fas fa-school',
+                    'fas fa-landmark',
+                    'fas fa-university',
+                    'fas fa-home',
+                    'fas fa-warehouse',
+                    'fas fa-graduation-cap',
+                    'fas fa-flask',
+                    'fas fa-book',
+                    'fas fa-desktop',
+                    'fas fa-wifi',
+                    'fas fa-utensils',
+                    'fas fa-dumbbell',
+                    'fas fa-microscope',
+                    'fas fa-paint-brush',
+                    'fas fa-music',
+                    'fas fa-futbol',
+                    'fas fa-basketball-ball',
+                    'fas fa-swimming-pool',
+                    'fas fa-tree'
+                ];
+                
+                const iconIndex = index % icons.length;
+                
+                buildingButton.innerHTML = `
+                    <i class="${icons[iconIndex]}"></i>
+                    <span>${building.title}</span>
+                `;
+                
+                buildingButton.addEventListener('click', function() {
+                    openBuildingModal(building.id);
+                });
+                
+                buildingButtonsGrid.appendChild(buildingButton);
+            });
+        }
+        
+        // Map Zoom and Pan Functionality
+        function initMapZoom() {
+            const mapContainer = document.getElementById('mapContainer');
+            const campusMap = document.getElementById('campusMap');
+            const zoomInBtn = document.getElementById('zoomIn');
+            const zoomOutBtn = document.getElementById('zoomOut');
+            const resetZoomBtn = document.getElementById('resetZoom');
+            const zoomInfo = document.getElementById('zoomInfo');
+
+            // Update zoom info
+            function updateZoomInfo() {
+                zoomInfo.textContent = `Zoom: ${Math.round(scale * 100)}%`;
+            }
+
+            // Apply transform to map
+            function applyTransform() {
+                campusMap.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+                updateZoomInfo();
+            }
+
+            // Zoom functions
+            function zoomIn() {
+                scale *= 1.2;
+                if (scale > 5) scale = 5; // Max zoom limit
+                applyTransform();
+                showNotification('Zoomed in', 'info');
+            }
+
+            function zoomOut() {
+                scale /= 1.2;
+                if (scale < 0.5) scale = 0.5; // Min zoom limit
+                applyTransform();
+                showNotification('Zoomed out', 'info');
+            }
+
+            function resetZoom() {
+                scale = 1;
+                posX = 0;
+                posY = 0;
+                applyTransform();
+                showNotification('Map reset to original view', 'info');
+            }
+
+            // Mouse wheel zoom
+            mapContainer.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                const rect = mapContainer.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+                
+                const zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
+                
+                // Calculate new scale with limits
+                const newScale = scale * zoomFactor;
+                if (newScale >= 0.5 && newScale <= 5) {
+                    // Adjust position to zoom towards mouse
+                    posX = mouseX - (mouseX - posX) * zoomFactor;
+                    posY = mouseY - (mouseY - posY) * zoomFactor;
+                    scale = newScale;
+                    applyTransform();
+                }
+            });
+
+            // Mouse drag for panning
+            mapContainer.addEventListener('mousedown', function(e) {
+                if (e.button === 0) { // Left mouse button only
+                    isDragging = true;
+                    startX = e.clientX - posX;
+                    startY = e.clientY - posY;
+                    mapContainer.style.cursor = 'grabbing';
+                }
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                
+                posX = e.clientX - startX;
+                posY = e.clientY - startY;
+                applyTransform();
+            });
+
+            document.addEventListener('mouseup', function() {
+                isDragging = false;
+                mapContainer.style.cursor = 'grab';
+            });
+
+            // Touch events for mobile
+            let touchStartDistance = 0;
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            mapContainer.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 1) {
+                    // Single touch for panning
+                    const touch = e.touches[0];
+                    isDragging = true;
+                    startX = touch.clientX - posX;
+                    startY = touch.clientY - posY;
+                } else if (e.touches.length === 2) {
+                    // Two touches for pinch zoom
+                    const touch1 = e.touches[0];
+                    const touch2 = e.touches[1];
+                    touchStartDistance = Math.hypot(
+                        touch2.clientX - touch1.clientX,
+                        touch2.clientY - touch1.clientY
+                    );
+                    touchStartX = (touch1.clientX + touch2.clientX) / 2;
+                    touchStartY = (touch1.clientY + touch2.clientY) / 2;
+                    e.preventDefault();
+                }
+            });
+
+            mapContainer.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1 && isDragging) {
+                    // Panning
+                    const touch = e.touches[0];
+                    posX = touch.clientX - startX;
+                    posY = touch.clientY - startY;
+                    applyTransform();
+                    e.preventDefault();
+                } else if (e.touches.length === 2) {
+                    // Pinch zoom
+                    const touch1 = e.touches[0];
+                    const touch2 = e.touches[1];
+                    const currentDistance = Math.hypot(
+                        touch2.clientX - touch1.clientX,
+                        touch2.clientY - touch1.clientY
+                    );
+                    
+                    if (touchStartDistance > 0) {
+                        const zoomFactor = currentDistance / touchStartDistance;
+                        const newScale = scale * zoomFactor;
+                        
+                        if (newScale >= 0.5 && newScale <= 5) {
+                            // Adjust position to zoom towards center
+                            const currentCenterX = (touch1.clientX + touch2.clientX) / 2;
+                            const currentCenterY = (touch1.clientY + touch2.clientY) / 2;
+                            
+                            posX = currentCenterX - (currentCenterX - posX) * zoomFactor;
+                            posY = currentCenterY - (currentCenterY - posY) * zoomFactor;
+                            scale = newScale;
+                            applyTransform();
+                            
+                            // Reset start distance for smooth continuous zoom
+                            touchStartDistance = currentDistance;
+                            touchStartX = currentCenterX;
+                            touchStartY = currentCenterY;
+                        }
+                    }
+                    e.preventDefault();
+                }
+            });
+
+            mapContainer.addEventListener('touchend', function(e) {
+                isDragging = false;
+                if (e.touches.length === 0) {
+                    touchStartDistance = 0;
+                }
+            });
+
+            // Button event listeners
+            zoomInBtn.addEventListener('click', zoomIn);
+            zoomOutBtn.addEventListener('click', zoomOut);
+            resetZoomBtn.addEventListener('click', resetZoom);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (!document.getElementById('map-page').classList.contains('active')) return;
+                
+                switch(e.key) {
+                    case '+':
+                    case '=':
+                        if (e.ctrlKey) {
+                            e.preventDefault();
+                            zoomIn();
+                        }
+                        break;
+                    case '-':
+                        if (e.ctrlKey) {
+                            e.preventDefault();
+                            zoomOut();
+                        }
+                        break;
+                    case '0':
+                        if (e.ctrlKey) {
+                            e.preventDefault();
+                            resetZoom();
+                        }
+                        break;
+                    case 'Escape':
+                        resetZoom();
+                        break;
+                }
+            });
+
+            // Initialize
+            applyTransform();
+        }
+        
+        // Toggle sidebar
+        function toggleSidebar() {
+            sidebarMenu.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            hamburgerMenu.classList.toggle('active');
+            
+            // Prevent scrolling when sidebar is open
+            if (sidebarMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Toggle collapsible section
+        function toggleCollapsible(element) {
+            element.classList.toggle('active');
+            const content = element.nextElementSibling;
+            content.classList.toggle('active');
+        }
+        
+        // NEW: Open strand modal
+        function openStrandModal(strand) {
+            const data = strandData[strand];
+            if (!data) return;
+            
+            strandModalTitle.textContent = data.title + " - " + data.fullName;
+            strandModalIcon.innerHTML = `<i class="${data.icon}"></i>`;
+            
+            let contentHTML = `
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">${data.description}</p>
+                <h4 style="color: var(--secondary); margin-bottom: 1rem;">Skills Required:</h4>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+            `;
+            
+            data.skills.forEach(skill => {
+                contentHTML += `<li style="margin-bottom: 0.5rem;">${skill}</li>`;
+            });
+            
+            contentHTML += `</ul>`;
+            
+            strandModalContent.innerHTML = contentHTML;
+            strandModal.classList.add('active');
+            
+            // Show notification
+            showNotification(`Opening ${data.title} strand information`, 'info');
+        }
+        
+        // NEW: Open building modal
+        function openBuildingModal(buildingId) {
+            const building = buildingData.find(b => b.id === buildingId);
+            if (!building) return;
+            
+            buildingModalTitle.textContent = building.title;
+            buildingModalImage.src = building.image;
+            buildingModalImage.alt = building.title;
+            
+            let contentHTML = `
+                <p style="margin-bottom: 0.5rem; font-weight: 600;">${building.formerName}</p>
+                <p style="margin-bottom: 0.5rem; color: var(--secondary);">${building.homage}</p>
+                <p style="margin-bottom: 1.5rem;">${building.description}</p>
+            `;
+            
+            buildingModalContent.innerHTML = contentHTML;
+            buildingModal.classList.add('active');
+            
+            // Show notification
+            showNotification(`Opening ${building.title} building information`, 'info');
+        }
+        
+        // Setup header hover effects
+        function setupHeaderHoverEffects() {
+            const header = document.querySelector('.main-header');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            header.addEventListener('mouseenter', function() {
+                this.style.background = 'var(--header-hover)';
+                this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.25)';
+            });
+            
+            header.addEventListener('mouseleave', function() {
+                this.style.background = 'var(--header-footer)';
+                this.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.05)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            });
+        }
+        
+        // Update active nav link
+        function updateActiveNavLink(targetId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === targetId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Navigate to a specific page
+        function navigateToPage(page) {
+            // Show page transition
+            pageTransition.classList.add('active');
+            
+            setTimeout(() => {
+                // Hide all content sections
+                contentSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Hide all page sections
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the requested page
+                const targetPage = document.getElementById(`${page}-page`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                    // Scroll to top of the page
+                    window.scrollTo(0, 0);
+                }
+                
+                // Hide scroll indicator
+                document.getElementById('scrollIndicator').style.display = 'none';
+                
+                // Show back button
+                backButton.classList.add('active');
+                
+                // Update current page
+                currentPage = page;
+                
+                // Hide transition
+                setTimeout(() => {
+                    pageTransition.classList.remove('active');
+                }, 300);
+                
+                // Show notification
+                showNotification(`Navigating to ${getPageTitle(page)}`, 'info');
+            }, 300);
+        }
+        
+        // Navigate back to main content
+        function navigateToMain() {
+            // Show page transition
+            pageTransition.classList.add('active');
+            
+            setTimeout(() => {
+                // Show all content sections
+                contentSections.forEach(section => {
+                    section.style.display = 'flex';
+                });
+                
+                // Hide all page sections
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show scroll indicator
+                document.getElementById('scrollIndicator').style.display = 'flex';
+                
+                // Hide back button
+                backButton.classList.remove('active');
+                
+                // Update current page
+                currentPage = 'main';
+                
+                // Hide transition
+                setTimeout(() => {
+                    pageTransition.classList.remove('active');
+                }, 300);
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                
+                // Show notification
+                showNotification('Returning to main page', 'info');
+            }, 300);
+        }
+        
+        // Get page title from page name
+        function getPageTitle(page) {
+            const titles = {
+                'faculty': 'Faculty & Staff',
+                'map': 'Campus Map',
+                'academic': 'Academic Track',
+                'techpro': 'Tech Pro Track',
+                'calendar': 'Event Calendar',
+                'faq': 'FAQs',
+                'announcements': 'Announcements'
+            };
+            return titles[page] || page;
+        }
+        
+        // Load announcements
+        function loadAnnouncements() {
+            announcements.forEach((announcement, index) => {
+                const announcementCard = document.createElement('div');
+                announcementCard.className = 'announcement-card';
+                announcementCard.style.animationDelay = `${0.4 + index * 0.1}s`;
+                announcementCard.classList.add('animate-in');
+                
+                let imageHTML = '';
+                if (announcement.image) {
+                    imageHTML = `<div class="announcement-image-wrapper">
+                        <img src="${announcement.image}" alt="${announcement.title}" class="announcement-image">
+                    </div>`;
+                }
+                
+                announcementCard.innerHTML = `
+                    ${imageHTML}
+                    <div class="announcement-text-wrapper">
+                        <div class="announcement-date">
+                            <i class="far fa-calendar"></i> ${announcement.date}
+                        </div>
+                        <div class="announcement-title">${announcement.title}</div>
+                        <div class="announcement-content">${announcement.content}</div>
+                    </div>
+                `;
+                
+                // Add click effect
+                announcementCard.addEventListener('click', function() {
+                    this.classList.toggle('highlight');
+                    showNotification(`Announcement: ${announcement.title}`, 'info');
+                    
+                    // Add visual feedback
+                    this.style.borderColor = 'var(--secondary)';
+                    setTimeout(() => {
+                        if (!this.classList.contains('highlight')) {
+                            this.style.borderColor = '';
+                        }
+                    }, 2000);
+                });
+                
+                announcementsContainer.appendChild(announcementCard);
+            });
+        }
+        
+        // Animate statistics
+        function animateStatistics() {
+            // Reset counters
+            document.getElementById('studentsCount').textContent = '0';
+            document.getElementById('teachersCount').textContent = '0';
+            document.getElementById('non-teachingCount').textContent = '0';
+            document.getElementById('coursesCount').textContent = '0';
+            
+            // Animate counting up
+            animateCounter('studentsCount', 4341, 5000);
+            animateCounter('teachersCount', 203, 1500);
+            animateCounter('non-teachingCount', 35, 300);
+            animateCounter('coursesCount', 17, 1200);
+        }
+        
+        // Animate counter
+        function animateCounter(elementId, target, duration) {
+            const element = document.getElementById(elementId);
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+        
+        // Set up smooth scrolling
+        function setupSmoothScrolling() {
+            // Indicator dots
+            indicatorDots.forEach(dot => {
+                dot.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    // Update active nav link
+                    updateActiveNavLink(targetId);
+                    
+                    // Scroll to section
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+        
+        // Set up scroll observer for indicator dots
+        function setupScrollObserver() {
+            const sections = document.querySelectorAll('.content-section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && currentPage === 'main') {
+                        // Update indicator dots
+                        const sectionId = `#${entry.target.id}`;
+                        indicatorDots.forEach(dot => {
+                            dot.classList.toggle('active', dot.getAttribute('href') === sectionId);
+                        });
+                        
+                        // Update active nav link
+                        updateActiveNavLink(sectionId);
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+        
+        // Handle search
+        function handleSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            searchResults.innerHTML = '';
+            
+            if (query.length === 0) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            const results = searchData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.category.toLowerCase().includes(query)
+            );
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="search-result-item">
+                        <div class="search-result-title">No results found</div>
+                        <div class="search-result-category">Try a different search term</div>
+                    </div>
+                `;
+            } else {
+                results.forEach(result => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <div class="search-result-title">${result.title}</div>
+                        <div class="search-result-category">${result.category}</div>
+                    `;
+                    
+                    resultItem.addEventListener('click', function() {
+                        if (result.page) {
+                            // Navigate to page
+                            navigateToPage(result.page);
+                        } else {
+                            // Navigate to main section
+                            if (currentPage !== 'main') {
+                                navigateToMain();
+                                setTimeout(() => {
+                                    const targetSection = document.querySelector(result.link);
+                                    if (targetSection) {
+                                        window.scrollTo({
+                                            top: targetSection.offsetTop - 80,
+                                            behavior: 'smooth'
+                                        });
+                                    }
+                                }, 600);
+                            } else {
+                                const targetSection = document.querySelector(result.link);
+                                window.scrollTo({
+                                    top: targetSection.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                                
+                                // Update active nav link
+                                updateActiveNavLink(result.link);
+                            }
+                        }
+                        
+                        searchInput.value = '';
+                        searchResults.style.display = 'none';
+                    });
+                    
+                    searchResults.appendChild(resultItem);
+                });
+            }
+            
+            searchResults.style.display = 'block';
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background-color: ${type === 'success' ? 'rgba(76, 175, 80, 0.95)' : type === 'warning' ? 'rgba(255, 152, 0, 0.95)' : 'var(--secondary)'};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 1001;
+                border-left: 5px solid ${type === 'success' ? '#4CAF50' : type === 'warning' ? '#FF9800' : 'var(--accent-light)'};
+                max-width: 300px;
+                transform: translateX(100%);
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 10);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+            
+            // Allow manual close
+            notification.addEventListener('click', function() {
+                this.style.transform = 'translateX(100%)';
+                this.style.opacity = '0';
+                setTimeout(() => {
+                    if (this.parentNode) {
+                        this.parentNode.removeChild(this);
+                    }
+                }, 300);
+            });
+        }
+        
+        // Add interactive effects to cards
+        function addInteractiveEffects() {
+            const cards = document.querySelectorAll('.mv-card, .announcement-card, .subject-card, .stat-item, .faculty-card, .faq-item, .strand-button, .building-button, .faculty-card-enhanced');
+            
+            cards.forEach(card => {
+                // Add mouseenter effect
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                // Add click ripple effect
+                card.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.6);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        pointer-events: none;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Add ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
